@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Kicker",
+	"slug": "kicker",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|brand-dk"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|base",
+			"fontSize": "var:preset|font-size|kicker",
+			"fontWeight": "700",
+			"lineHeight": "1",
+			"letterSpacing": "0.1em",
+			"textTransform": "uppercase"
+		}
+	}
+}

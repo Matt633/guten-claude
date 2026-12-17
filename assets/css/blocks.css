@@ -1,0 +1,194 @@
+/**
+ * Guten Claude – Figma "Text & Media Contained", "Shape Component" and
+ * "Color Variations" translated to block styles.
+ *
+ * All geometry is taken from the Figma frames (1512 × 700 section,
+ * 1300 container, 580 × 580 media) and expressed in container-query
+ * units so it scales with the section width: --tm-u is 1% of the full section width (15.12px at 1512).
+ */
+
+/* ------------------------------------------------------------------ *
+ * 1. Section colour tokens (Figma "Color Variations")
+ *    --deco-strong : behind shape (Figma #8B8B8B placeholder)
+ *    --deco-soft   : light shape  (Figma #D8D8D8 / #DCDCDC placeholder)
+ *    --deco-deep   : dark shape   (Figma #5D5D5D placeholder)
+ * ------------------------------------------------------------------ */
+.wp-block-group {
+	--deco-strong: var(--wp--preset--color--neutral-strong);
+	--deco-soft: var(--wp--preset--color--neutral-soft);
+	--deco-deep: var(--wp--preset--color--neutral-deep);
+}
+.wp-block-group[class*="is-style-section-purple"] {
+	--deco-strong: var(--wp--preset--color--purple);
+	--deco-soft: color-mix(in srgb, var(--wp--preset--color--purple-light) 45%, white);
+	--deco-deep: color-mix(in srgb, var(--wp--preset--color--purple) 70%, black);
+}
+.wp-block-group[class*="is-style-section-blue-green"] {
+	--deco-strong: var(--wp--preset--color--green);
+	--deco-soft: color-mix(in srgb, var(--wp--preset--color--blue-light) 45%, white);
+	--deco-deep: color-mix(in srgb, var(--wp--preset--color--green) 70%, black);
+}
+.wp-block-group[class*="is-style-section-dark-blue"] {
+	--deco-strong: var(--wp--preset--color--brand-dk);
+	--deco-soft: var(--wp--preset--color--blue-mid);
+	--deco-deep: color-mix(in srgb, var(--wp--preset--color--brand-dk) 70%, black);
+}
+.wp-block-group[class*="is-style-section-blue-blue"] {
+	--deco-strong: var(--wp--preset--color--blue-mid);
+	--deco-soft: color-mix(in srgb, var(--wp--preset--color--blue-light) 45%, white);
+	--deco-deep: color-mix(in srgb, var(--wp--preset--color--blue-mid) 70%, black);
+}
+
+/* Dark section: kicker + outline button flip to light. */
+.wp-block-group[class*="is-style-section-dark-blue"] .is-style-kicker,
+.wp-block-group[class*="is-style-section-dark-blue"] [class*="is-style-kicker"] {
+	color: var(--wp--preset--color--blue-light);
+}
+.wp-block-group[class*="is-style-section-dark-blue"] .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: var(--wp--preset--color--white);
+	border-color: var(--wp--preset--color--white);
+	background: transparent;
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Text & Media section
+ * ------------------------------------------------------------------ */
+.tm-section {
+	position: relative;
+	overflow: hidden;
+	container-type: inline-size;
+	isolation: isolate;
+}
+.tm-columns {
+	position: static; /* decorations position against .tm-section */
+	z-index: 1;
+	justify-content: space-between; /* media sits flush to the 1300px container edge */
+	--tm-u: calc((100cqw + var(--wp--style--root--padding-left, 0px) + var(--wp--style--root--padding-right, 0px)) / 100);
+}
+.tm-columns > .wp-block-column {
+	position: relative;
+	z-index: 1;
+}
+.tm-columns .tm-text {
+	max-width: var(--wp--custom--text-media--text-max-width);
+}
+.tm-columns .tm-text > .wp-block-buttons {
+	margin-block-start: 30px; /* 15 gap + 15 top padding in Figma */
+}
+.tm-columns .tm-text > .wp-block-buttons .is-style-outline .wp-block-button__link {
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Shape masks for core/image (Figma "Shape Component")
+ *    Radii are set per corner so a "reversed" layout can mirror them.
+ * ------------------------------------------------------------------ */
+.wp-block-image[class*="is-style-shape-"] img {
+	aspect-ratio: 1;
+	object-fit: cover;
+	width: 100%;
+	height: auto;
+	border-radius: var(--r-tl, 0) var(--r-tr, 0) var(--r-br, 0) var(--r-bl, 0);
+}
+.wp-block-image.is-style-shape-d        { --r-tl: 0;   --r-tr: 50%; --r-br: 50%; --r-bl: 0; }
+.wp-block-image.is-style-shape-lemon    { --r-tl: 46.2%; --r-tr: 0;  --r-br: 46.2%; --r-bl: 0; }
+.wp-block-image.is-style-shape-quote    { --r-tl: 50%; --r-tr: 50%; --r-br: 0;   --r-bl: 50%; }
+.wp-block-image.is-style-shape-teardrop { --r-tl: 0;   --r-tr: 50%; --r-br: 50%; --r-bl: 50%; }
+
+/* Reversed layout (media column first) mirrors the shape, as in Figma "… Rev". */
+.tm-columns:has(> .wp-block-column:first-child .wp-block-image) .wp-block-image[class*="is-style-shape-"] img {
+	border-radius: var(--r-tr, 0) var(--r-tl, 0) var(--r-bl, 0) var(--r-br, 0);
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Decorative layers (block styles on core/columns)
+ *    Positions are the Figma coordinates relative to the 1512px section.
+ * ------------------------------------------------------------------ */
+.tm-columns[class*="is-style-deco-"]::before,
+.tm-columns[class*="is-style-deco-"]::after {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* HalfL behind — bottom-right half-stadium, 280 × 281, 30px below the fold. */
+.tm-columns.is-style-deco-halfl-behind::after,
+.tm-columns.is-style-deco-dual-halfl-behind::after {
+	right: 0;
+	bottom: calc(-2.02 * var(--tm-u));
+	width: calc(18.51 * var(--tm-u));
+	height: calc(18.61 * var(--tm-u));
+	border-radius: 50% 0 0 50% / 50% 0 0 50%;
+	background: var(--deco-strong);
+}
+
+/* Dual HalfL — bottom piece is the soft tone, plus a top "U" piece. */
+.tm-columns.is-style-deco-dual-halfl-behind::after {
+	background: var(--deco-soft);
+}
+.tm-columns.is-style-deco-dual-halfl-behind::before {
+	right: calc(14.28 * var(--tm-u));
+	top: calc(-5.02 * var(--tm-u));
+	width: calc(18.61 * var(--tm-u));
+	height: calc(18.51 * var(--tm-u));
+	border-radius: 0 0 50% 50% / 0 0 50% 50%;
+	background: var(--deco-deep);
+}
+
+/* Quarter behind — 520 × 546 top-right, rounded bottom-left. */
+.tm-columns.is-style-deco-quarter-behind::after {
+	right: calc(-2.91 * var(--tm-u));
+	top: calc(-3.70 * var(--tm-u));
+	width: calc(34.39 * var(--tm-u));
+	height: calc(36.11 * var(--tm-u));
+	border-radius: 0 0 0 100%;
+	background: var(--deco-strong);
+}
+
+/* Quarter front — 191 × 191 quarter in front of the media's lower corner. */
+.tm-columns.is-style-deco-quarter-front .wp-block-image {
+	position: relative;
+}
+.tm-columns.is-style-deco-quarter-front .wp-block-image::after {
+	content: "";
+	position: absolute;
+	left: -1.72%;
+	top: 72.93%;
+	width: 32.92%;
+	aspect-ratio: 1;
+	border-radius: 0 0 100% 0;
+	background: var(--deco-soft);
+	pointer-events: none;
+}
+
+/* Reversed variants mirror every decoration horizontally. */
+.tm-columns[class*="is-style-deco-"]:has(> .wp-block-column:first-child .wp-block-image)::before,
+.tm-columns[class*="is-style-deco-"]:has(> .wp-block-column:first-child .wp-block-image)::after {
+	transform: scaleX(-1);
+}
+.tm-columns.is-style-deco-halfl-behind:has(> .wp-block-column:first-child .wp-block-image)::after,
+.tm-columns.is-style-deco-dual-halfl-behind:has(> .wp-block-column:first-child .wp-block-image)::after {
+	right: auto;
+	left: 0;
+}
+.tm-columns.is-style-deco-dual-halfl-behind:has(> .wp-block-column:first-child .wp-block-image)::before {
+	right: auto;
+	left: calc(14.28 * var(--tm-u));
+}
+.tm-columns.is-style-deco-quarter-behind:has(> .wp-block-column:first-child .wp-block-image)::after {
+	right: auto;
+	left: calc(-2.91 * var(--tm-u));
+}
+.tm-columns.is-style-deco-quarter-front:has(> .wp-block-column:first-child .wp-block-image) .wp-block-image::after {
+	left: auto;
+	right: -1.72%;
+	transform: scaleX(-1);
+}
+
+/* Small screens: columns stack; keep decorations subtle. */
+@media (max-width: 781px) {
+	.tm-columns { row-gap: 60px; }
+	.tm-columns .tm-text { max-width: none; }
+	.tm-columns.is-style-deco-quarter-behind::after { width: calc(50 * var(--tm-u)); height: calc(52 * var(--tm-u)); }
+}
