@@ -21,7 +21,7 @@ Reload the link after each commit to see the change. Edits made inside Playgroun
 | Figma | WordPress | Where |
 |---|---|---|
 | Variables `Color Brand DK` / `Font` (#042b68) | Palette `brand-dk` | `theme.json` |
-| Color Variations (Purple, Blue/Green, Dark Blue, Blue/Blue) | Group **section styles**: `section-purple`, `section-blue-green`, `section-dark-blue`, `section-blue-blue` (+ `section-neutral` = Figma greys) | `styles/sections/*.json`, decoration tokens in `assets/css/blocks.css` |
+| Color Variations (Purple, Blue/Green, Dark Blue, Blue/Blue) | **Color scheme** panel in the block sidebar when a Text & Media section is selected (two-tone swatches like the Figma component), backed by Group **section styles**: `section-purple`, `section-blue-green`, `section-dark-blue`, `section-blue-blue` (+ `section-neutral` = Figma greys) | `assets/js/color-scheme.js`, `functions.php`, `styles/sections/*.json`, decoration tokens in `assets/css/blocks.css` |
 | `Base Font` (Inclusive Sans) | Font family `base`, loaded from Google Fonts (variable 300–700) | `theme.json`, `functions.php` |
 | `Secondary Font` (Switzer) | Font family `secondary`, loaded from the Fontshare API (ITF licence asks for the API rather than self-hosting) | `theme.json`, `functions.php` |
 | Text style `h2` 50/1.0 Medium | `elements.h2` + font size `h2` (fluid 34–50) | `theme.json` |

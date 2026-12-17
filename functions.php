@@ -45,6 +45,45 @@ function guten_claude_block_assets() {
 add_action( 'enqueue_block_assets', 'guten_claude_block_assets' );
 
 /**
+ * Colour schemes for Text & Media sections – the Figma "Color Variations"
+ * component (background / accent pairs). Slugs match the section styles in
+ * styles/sections/*.json.
+ */
+function guten_claude_color_schemes() {
+	return array(
+		array( 'slug' => 'purple', 'label' => __( 'Purple', 'guten-claude' ), 'background' => '#c5b7f4', 'accent' => '#6a4edb' ),
+		array( 'slug' => 'blue-green', 'label' => __( 'Blue/Green', 'guten-claude' ), 'background' => '#b7d1f7', 'accent' => '#17a163' ),
+		array( 'slug' => 'dark-blue', 'label' => __( 'Dark Blue', 'guten-claude' ), 'background' => '#0045ab', 'accent' => '#042b68' ),
+		array( 'slug' => 'blue-blue', 'label' => __( 'Blue/Blue', 'guten-claude' ), 'background' => '#b7d1f7', 'accent' => '#4e84db' ),
+		array( 'slug' => 'neutral', 'label' => __( 'Neutral (Figma greys)', 'guten-claude' ), 'background' => '#b8b8b8', 'accent' => '#8b8b8b' ),
+	);
+}
+
+/**
+ * Editor: "Color scheme" panel in the block sidebar for Text & Media sections.
+ */
+function guten_claude_editor_assets() {
+	wp_enqueue_script(
+		'guten-claude-color-scheme',
+		get_theme_file_uri( 'assets/js/color-scheme.js' ),
+		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks', 'wp-i18n' ),
+		wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_add_inline_script(
+		'guten-claude-color-scheme',
+		'window.gutenClaudeColorSchemes = ' . wp_json_encode(
+			array(
+				'schemes'       => guten_claude_color_schemes(),
+				'defaultScheme' => 'neutral',
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'guten_claude_editor_assets' );
+
+/**
  * Block styles.
  * - core/image   → Figma "Shape Component" (D, Lemon, Quote, Teardrop).
  * - core/columns → Figma "Text & Media Contained" decoration variants.
