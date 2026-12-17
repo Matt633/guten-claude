@@ -74,7 +74,8 @@
  * Full-bleed split: the Columns block is full width. The text column keeps
  * its outer edge on the content grid (1300px), so the text always lines up
  * with the rest of the page and stays 650px wide on desktop. The media column
- * takes the remaining half and runs to the browser edge, scaling with it.
+ * takes the remaining half, inset from the browser edge by the section's
+ * top padding, and scales with the window.
  */
 .tm-columns {
 	--tm-grid-inset: max(
@@ -85,6 +86,14 @@
 .wp-block-columns.tm-columns > .wp-block-column.tm-media {
 	flex: 0 0 calc(50% - var(--wp--custom--text-media--gap));
 	min-width: 0;
+	box-sizing: border-box;
+	/* Inset from the browser edge by the same amount as the section's top padding. */
+	padding-inline-end: var(--wp--preset--spacing--section);
+}
+/* Reversed: media first, so the inset is on the left. */
+.wp-block-columns.tm-columns > .wp-block-column.tm-media:first-child {
+	padding-inline-start: var(--wp--preset--spacing--section);
+	padding-inline-end: 0;
 }
 .tm-columns > .tm-media .wp-block-image {
 	margin: 0;
@@ -220,6 +229,10 @@
 	.wp-block-columns.tm-columns > .tm-media + .wp-block-column.tm-text {
 		padding-inline: var(--wp--style--root--padding-left, 20px) var(--wp--style--root--padding-right, 20px);
 	}
-	.wp-block-columns.tm-columns > .wp-block-column.tm-media { flex-basis: 100% !important; }
+	.wp-block-columns.tm-columns > .wp-block-column.tm-media,
+	.wp-block-columns.tm-columns > .wp-block-column.tm-media:first-child {
+		flex-basis: 100% !important;
+		padding-inline: var(--wp--preset--spacing--section);
+	}
 	.tm-columns.is-style-deco-quarter-behind::after { width: calc(50 * var(--tm-u)); height: calc(52 * var(--tm-u)); }
 }
