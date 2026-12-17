@@ -37,10 +37,12 @@ Reload the link after each commit to see the change. Edits made inside Playgroun
 
 ```
 Group (full width, .tm-section, section style = colour)
-└─ Columns (.tm-columns, block style = decoration)
+└─ Columns (align full, .tm-columns, block style = decoration)
    ├─ Column .tm-text  → Kicker · H2 · Paragraph · Buttons
-   └─ Column 44.6%     → Image (block style = shape)
+   └─ Column .tm-media → Image (block style = shape)
 ```
+
+Layout is a full-bleed split: the text column's outer edge sits on the 1300px content grid (text is 650px wide on desktop), while the media column fills the other half (`50% − 60px` gap) right to the browser edge and scales with the window. Reversed sections mirror this. Below 782px the columns stack and the image runs edge to edge.
 
 Colour, decoration and shape are three independent block-style pickers, so editors can mix any colour with any layout and any shape.
 

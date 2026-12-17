@@ -59,8 +59,8 @@ function guten_claude_text_media_markup( $key, $rev = false, $colour = 'neutral'
 <!-- /wp:buttons --></div>
 <!-- /wp:column -->';
 
-	$media = '<!-- wp:column {"verticalAlignment":"center","width":"44.6%"} -->
-<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:44.6%"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-' . $shape . '"} -->
+	$media = '<!-- wp:column {"verticalAlignment":"center","className":"tm-media"} -->
+<div class="wp-block-column is-vertically-aligned-center tm-media"><!-- wp:image {"aspectRatio":"1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"is-style-' . $shape . '"} -->
 <figure class="wp-block-image size-full is-style-' . $shape . '"><img src="' . $img . '" alt="" style="aspect-ratio:1;object-fit:cover"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->';
@@ -68,8 +68,8 @@ function guten_claude_text_media_markup( $key, $rev = false, $colour = 'neutral'
 	$columns = $rev ? $media . "\n\n" . $text : $text . "\n\n" . $media;
 
 	return '<!-- wp:group {"metadata":{"name":"' . $name . '"},"align":"full","className":"tm-section is-style-section-' . $colour . '","style":{"spacing":{"padding":{"top":"var:preset|spacing|section","bottom":"var:preset|spacing|section"},"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull tm-section is-style-section-' . $colour . '" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","className":"tm-columns is-style-' . $deco . '"} -->
-<div class="wp-block-columns are-vertically-aligned-center tm-columns is-style-' . $deco . '">' . $columns . '</div>
+<div class="wp-block-group alignfull tm-section is-style-section-' . $colour . '" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--section);padding-bottom:var(--wp--preset--spacing--section)"><!-- wp:columns {"verticalAlignment":"center","align":"full","className":"tm-columns is-style-' . $deco . '"} -->
+<div class="wp-block-columns alignfull are-vertically-aligned-center tm-columns is-style-' . $deco . '">' . $columns . '</div>
 <!-- /wp:columns --></div>
 <!-- /wp:group -->';
 }

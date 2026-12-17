@@ -170,9 +170,7 @@
 				"paddingInline": "25px"
 			},
 			"textMedia": {
-				"mediaWidth": "44.6%",
-				"gap": "60px",
-				"textMaxWidth": "650px"
+				"gap": "60px"
 			}
 		}
 	},
